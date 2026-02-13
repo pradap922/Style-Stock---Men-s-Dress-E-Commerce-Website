@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Style Stock</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <h1>Style Stock</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Collection</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="search-btn" aria-label="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <a href="products.html" class="back-link">← Back to Collection</a>
+            
+            <div class="product-detail-layout" id="productDetail">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainProductImage" src="" alt="Product Image">
+                    </div>
+                    <div class="thumbnail-images" id="thumbnailImages">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 id="productName">Product Name</h1>
+                    <div class="product-price">
+                        <span id="productPrice">$0.00</span>
+                        <span class="original-price" id="originalPrice"></span>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <span>★★★★★</span>
+                        </div>
+                        <span class="review-count">(24 reviews)</span>
+                    </div>
+
+                    <p class="product-description" id="productDescription">
+                        Product description will be loaded here.
+                    </p>
+
+                    <!-- Size Selection -->
+                    <div class="size-selection">
+                        <label>Size <span class="required">*</span></label>
+                        <div class="size-buttons" id="sizeButtons">
+                            <!-- Size buttons will be loaded here -->
+                        </div>
+                        <a href="#" class="size-guide-link">Size Guide</a>
+                    </div>
+
+                    <!-- Quantity Selection -->
+                    <div class="quantity-selection">
+                        <label>Quantity</label>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="decreaseQty">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button class="quantity-btn" id="increaseQty">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart -->
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-large" id="addToCartBtn">Add to Cart</button>
+                        <button class="btn btn-outline btn-large" id="wishlistBtn">Add to Wishlist</button>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="product-features">
+                        <div class="feature-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Free Shipping</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>30-Day Returns</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Quality Guarantee</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details Tabs -->
+            <div class="product-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="details">Details</button>
+                    <button class="tab-btn" data-tab="specifications">Specifications</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews</button>
+                </div>
+                
+                <div class="tab-content active" id="detailsTab">
+                    <h3>Product Details</h3>
+                    <p id="productDetailsText">Detailed product information will be displayed here.</p>
+                </div>
+                
+                <div class="tab-content" id="specificationsTab">
+                    <h3>Specifications</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>Material</td>
+                            <td id="specMaterial">Premium Fabric</td>
+                        </tr>
+                        <tr>
+                            <td>Care Instructions</td>
+                            <td id="specCare">Dry Clean Only</td>
+                        </tr>
+                        <tr>
+                            <td>Origin</td>
+                            <td id="specOrigin">Imported</td>
+                        </tr>
+                        <tr>
+                            <td>Color</td>
+                            <td id="specColor">As Shown</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="tab-content" id="reviewsTab">
+                    <h3>Customer Reviews</h3>
+                    <div class="reviews-section">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer-name">John D.</span>
+                                <div class="review-stars">★★★★★</div>
+                            </div>
+                            <p class="review-text">Excellent quality and perfect fit. Highly recommend!</p>
+                            <span class="review-date">January 15, 2024</span>
+                        </div>
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer-name">Michael S.</span>
+                                <div class="review-stars">★★★★☆</div>
+                            </div>
+                            <p class="review-text">Great product, fast shipping. Very satisfied with my purchase.</p>
+                            <span class="review-date">January 10, 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Style Stock</h3>
+                    <p>Premium men's formal wear for the modern gentleman.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Collection</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@stylestock.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Style Stock. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
